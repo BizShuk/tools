@@ -21,6 +21,8 @@
 | `mdserver` | `mdserver` | 本機 Markdown 目錄預覽伺服器 | `mdserver/` |
 | `pm2` | `pm2` | 常駐程序、cron 任務與日誌管理 | `pm2/` |
 | `imagine` | — | 透過 proxy 產生圖片 | `proxy/` |
+| `skills-cli` | `skills` | 安裝/移除各 agent 的 skill 與 subagent, 列出 session | `skills-cli/` |
+| `upasspdf` | `upasspdf` | 就地移除 PDF 開啟密碼與 qpdf 操作 | `upasspdf/` |
 | `port-usage` | `port` | 83xx/85xx 埠號分段、取號、曝光面稽核與 port 衝突排查 | `port/` |
 | `cleaning-vscode-forks` | — | 清理 VS Code fork 的記憶體與磁碟佔用 | `skills/` |
 | `migrate-from-ytdl` | `vdl` | 將 ytdl 遷移至 vdl，並擴展多平台影片下載工作流 | `vdl/` |
@@ -75,7 +77,7 @@
 
 分類層技能（`apple-calendar`、`apple-reminders`、`cleaning-vscode-forks`）由
 `skills/` 提供。submodule 提供的技能（`autop`、`img`、`apple-email`、
-`apple-notes`、`mdserver`、`pm2`、`imagine`、`migrate-from-ytdl`）則`各自是一個獨立 plugin`，
+`apple-notes`、`mdserver`、`pm2`、`imagine`、`skills-cli`、`upasspdf`、`migrate-from-ytdl`）則`各自是一個獨立 plugin`，
 在 `plugins` 陣列以 github source 指向該 submodule 的 repo，
 `不`重複列進 `tools` 的 `skills`。安裝時只做 plain clone、不會取 submodule，
 所以這些技能`一律從各自 repo 的遠端取得`——submodule 內尚未 push 的改動不會生效。

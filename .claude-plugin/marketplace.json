@@ -74,6 +74,20 @@
       }
     },
     {
+      "name": "skills-cli",
+      "source": {
+        "source": "github",
+        "repo": "bizshuk/skills"
+      }
+    },
+    {
+      "name": "upasspdf",
+      "source": {
+        "source": "github",
+        "repo": "bizshuk/upasspdf"
+      }
+    },
+    {
       "name": "vdl",
       "source": {
         "source": "github",
