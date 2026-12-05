@@ -93,7 +93,7 @@ submodule，用 `skills/` 指分類層技能目錄。
 | `imagine` | `proxy` | `bizshuk/proxy` |
 | `skills-cli` | `skills-cli` | `bizshuk/skills` |
 | `upasspdf` | `upasspdf` | `bizshuk/upasspdf` |
-| `migrate-from-ytdl` | `vdl` | `bizshuk/vdl` |
+| `vdl` | `vdl` | `bizshuk/vdl` |
 
 `imagine` 在 `proxy` 內`不在慣例位置`（埋在 `plugins/proxy-imagegen/skills/` 底下），
 但因為整個 repo 交給 submodule 自己掃，這裡不必知道它的路徑。
