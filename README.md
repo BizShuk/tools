@@ -29,7 +29,7 @@
 
 ## 專案清單 (Projects)
 
-`tools/` 同時是 23 個獨立工具 repo 的分類容器 (git submodule)。每個專案自帶統一介面 (README.md / CLAUDE.md / AGENTS.md / README.todo / docs/)；一句話用途取自各專案 README 第一段。
+`tools/` 同時是 22 個獨立工具 repo 的分類容器 (git submodule)。每個專案自帶統一介面 (README.md / CLAUDE.md / AGENTS.md / README.todo / docs/)；一句話用途取自各專案 README 第一段。
 
 | 專案 (Project) | 一句話用途 (Purpose) | 主要技術 (Tech) | 型態 (Type) |
 | :--- | :--- | :--- | :--- |
@@ -52,7 +52,6 @@
 | `upasspdf` | 依機構設定 (資料夾, 檔名 glob, 密碼環境變數) 就地移除 PDF 開啟密碼的 CLI | Go (gosdk) | submodule |
 | `vdl` | 多平台 (Instagram/YouTube/TikTok 等) 影片/音訊下載 CLI，具品質分級與 TUI | Go | submodule |
 | `voice` | Apple MLX 上的 Qwen3-ASR 終端機語音轉錄 demo | Go + Python (MLX) | submodule |
-| `vscoed-plugin` | 單一 VS Code extension 承載多個獨立功能模組 | TypeScript | submodule |
 
 專案間無 build-time 相依 (`auth` 為 agentsdk 家族的模組, 由 `ai/agentSDK` 端消費); 每個 submodule 以
 `git submodule update --init <name>` 取得。

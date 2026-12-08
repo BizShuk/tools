@@ -66,7 +66,6 @@ skills: [agent-spec]
 | `project-upasspdf` | 子專案 | 目錄結構 |
 | `project-vdl` | 子專案 | 目錄結構 |
 | `project-voice` | 子專案 | 目錄結構 |
-| `project-vscoed-plugin` | 子專案 | 目錄結構 |
 
 Function agents:
 
