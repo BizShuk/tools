@@ -56,6 +56,8 @@
 專案間無 build-time 相依 (`auth` 為 agentsdk 家族的模組, 由 `ai/agentSDK` 端消費); 每個 submodule 以
 `git submodule update --init <name>` 取得。
 
+`vdl` 安裝: `go install github.com/bizshuk/vdl@latest` (另需 `brew install yt-dlp ffmpeg`).
+
 ## 安裝與使用 (Installation and Usage)
 
 此 repo 自身即一個 marketplace（`bizshuk-tools`），內含單一 plugin `tools`：
