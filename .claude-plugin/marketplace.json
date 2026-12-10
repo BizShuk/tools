@@ -60,6 +60,13 @@
       }
     },
     {
+      "name": "ocr_agent",
+      "source": {
+        "source": "github",
+        "repo": "bizshuk/ocr_agent"
+      }
+    },
+    {
       "name": "pm2",
       "source": {
         "source": "github",
@@ -92,6 +99,13 @@
       "source": {
         "source": "github",
         "repo": "bizshuk/vdl"
+      }
+    },
+    {
+      "name": "voice",
+      "source": {
+        "source": "github",
+        "repo": "bizshuk/voice"
       }
     }
   ]
