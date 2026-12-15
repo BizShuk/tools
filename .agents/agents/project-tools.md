@@ -63,7 +63,6 @@ skills: [agent-spec]
 | `project-sandbox` | 子專案 | 目錄結構 |
 | `project-sessiond` | 子專案 | 目錄結構 |
 | `project-skills-cli` | 子專案 | 目錄結構 |
-| `project-upasspdf` | 子專案 | 目錄結構 |
 | `project-vdl` | 子專案 | 目錄結構 |
 | `project-voice` | 子專案 | 目錄結構 |
 

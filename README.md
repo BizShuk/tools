@@ -22,14 +22,15 @@
 | `pm2` | `pm2` | 常駐程序、cron 任務與日誌管理 | `pm2/` |
 | `imagine` | — | 透過 proxy 產生圖片 | `proxy/` |
 | `skills-cli` | `skills` | 安裝/移除各 agent 的 skill 與 subagent, 列出 session | `skills-cli/` |
-| `upasspdf` | `upasspdf` | 就地移除 PDF 開啟密碼與 qpdf 操作 | `upasspdf/` |
+| `ocr_agent` | `ocr_agent` | 視覺模型 OCR, 依 task 判讀文件影像並歸檔 | `ocr_agent/` |
+| `ocr_agent-pdf` | `ocr_agent pdf` | 就地移除 PDF 開啟密碼與 qpdf 操作 | `ocr_agent/` |
 | `port-usage` | `port` | 83xx/85xx 埠號分段、取號、曝光面稽核與 port 衝突排查 | `port/` |
 | `cleaning-vscode-forks` | — | 清理 VS Code fork 的記憶體與磁碟佔用 | `skills/` |
 | `vdl` | `vdl` | 用 vdl 從 YouTube, Instagram, TikTok 等平台下載 mp3 / mp4 | `vdl/` |
 
 ## 專案清單 (Projects)
 
-`tools/` 同時是 21 個獨立工具 repo 的分類容器 (git submodule)。每個專案自帶統一介面 (README.md / CLAUDE.md / AGENTS.md / README.todo / docs/)；一句話用途取自各專案 README 第一段。資料庫遷移不在這張表, 見 [docs/rdb-migration](docs/rdb-migration/README.md).
+`tools/` 同時是 20 個獨立工具 repo 的分類容器 (git submodule)。每個專案自帶統一介面 (README.md / CLAUDE.md / AGENTS.md / README.todo / docs/)；一句話用途取自各專案 README 第一段。資料庫遷移不在這張表, 見 [docs/rdb-migration](docs/rdb-migration/README.md).
 
 | 專案 (Project) | 一句話用途 (Purpose) | 主要技術 (Tech) | 型態 (Type) |
 | :--- | :--- | :--- | :--- |
@@ -41,6 +42,7 @@
 | `macemailapp` | Apple Mail.app 的 CLI 與 Python 函式庫 (`email`) | Python | submodule |
 | `macnotesapp` | Apple Notes 的 ID-first CLI 與函式庫 (`notes`, RhetTbull fork) | Python | submodule |
 | `mdserver` | 本機 Markdown 目錄預覽伺服器 | Go | submodule |
+| `ocr_agent` | 視覺模型判讀文件影像並歸檔, 另含就地移除對帳單 PDF 開啟密碼的 `pdf` 子命令 | Go (gosdk) + Python | submodule |
 | `os-bench` | 跑 CPU / memory / disk / network benchmark, 產出主機效能報告作為服務評估基準 | Go (gosdk) | submodule |
 | `pm2` | Go 實作的 PM2 風格 process manager (自動重啟、cron、TUI) | Go | submodule |
 | `port` | 檢查連接埠狀態、監聽進程並匯出監控指標的 CLI | Go | submodule |
@@ -48,7 +50,6 @@
 | `sandbox` | 手動建立 process sandbox 的操作文件集 (`srt` wrapper 與 Claude Code sandbox) | Docs | submodule |
 | `sessiond` | 跨 agent session 摘要 ingestor (由 Claude Code / Codex lifecycle hook 觸發) | Go | submodule |
 | `skills-cli` | Go 重寫的 `skills add [path]` 命令列工具 (submodule name 為 `skills`) | Go | submodule |
-| `upasspdf` | 依機構設定 (資料夾, 檔名 glob, 密碼環境變數) 就地移除 PDF 開啟密碼的 CLI | Go (gosdk) | submodule |
 | `vdl` | 多平台 (Instagram/YouTube/TikTok 等) 影片/音訊下載 CLI，具品質分級與 TUI | Go | submodule |
 | `voice` | Apple MLX 上的 Qwen3-ASR 終端機語音轉錄 demo | Go + Python (MLX) | submodule |
 
@@ -77,7 +78,7 @@
 
 分類層技能（`apple-calendar`、`apple-reminders`、`cleaning-vscode-forks`）由
 `skills/` 提供。submodule 提供的技能（`autop`、`img`、`apple-email`、
-`apple-notes`、`mdserver`、`pm2`、`imagine`、`skills-cli`、`upasspdf`、`vdl`）則`各自是一個獨立 plugin`，
+`apple-notes`、`mdserver`、`pm2`、`imagine`、`skills-cli`、`ocr_agent`、`ocr_agent-pdf`、`vdl`）則`各自是一個獨立 plugin`，
 在 `plugins` 陣列以 github source 指向該 submodule 的 repo，
 `不`重複列進 `tools` 的 `skills`。安裝時只做 plain clone、不會取 submodule，
 所以這些技能`一律從各自 repo 的遠端取得`——submodule 內尚未 push 的改動不會生效。

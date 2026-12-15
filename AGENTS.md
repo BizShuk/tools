@@ -9,7 +9,7 @@
 tools/
 ├── README.md                     # 插件說明與技能清單
 ├── AGENTS.md                     # 本檔
-├── .gitmodules                   # 21 個 submodule 的 path / url / branch
+├── .gitmodules                   # 20 個 submodule 的 path / url / branch
 ├── .gitignore                    # submodule 建置產物忽略清單
 ├── .claude-plugin/               # marketplace.json (唯一 manifest, 無 plugin.json)
 ├── docs/rdb-migration/           # 開源資料庫遷移工具選擇表, 不是 submodule
@@ -17,12 +17,12 @@ tools/
 ├── .claude/skills/               # 分類層之外另一份技能探索路徑
 ├── .agents/skills/ .grok/skills/ # 同上, 供其他 agent 工具探索
 ├── .vscode/                      # 目前為空目錄
-└── <21 個 submodule 目錄>        # 各自獨立的 repo, 見 .gitmodules
+└── <20 個 submodule 目錄>        # 各自獨立的 repo, 見 .gitmodules
 ```
 
 ## Submodule 機制 (Submodule Mechanics)
 
-本分類 repo 的 `origin` 是 `BizShuk/tools`。21 個專案全部以 git submodule 掛載，
+本分類 repo 的 `origin` 是 `BizShuk/tools`。20 個專案全部以 git submodule 掛載，
 `vdl` 以外皆已初始化。
 
 取得單一專案：
@@ -93,7 +93,7 @@ submodule，用 `skills/` 指分類層技能目錄。
 | `pm2` | `pm2` | `bizshuk/pm2` |
 | `imagine` | `proxy` | `bizshuk/proxy` |
 | `skills-cli` | `skills-cli` | `bizshuk/skills` |
-| `upasspdf` | `upasspdf` | `bizshuk/upasspdf` |
+| `ocr_agent`, `ocr_agent-pdf` | `ocr_agent` | `bizshuk/ocr_agent` |
 | `vdl` | `vdl` | `bizshuk/vdl` |
 
 `imagine` 在 `proxy` 內`不在慣例位置`（埋在 `plugins/proxy-imagegen/skills/` 底下），
