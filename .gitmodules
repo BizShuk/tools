@@ -1,59 +1,58 @@
 [submodule "sandbox"]
 	path = sandbox
-	url = https://github.com/BizShuk/sandbox.git
+	url = https://github.com/bizshuk/sandbox.git
 	branch = master
 [submodule "voice"]
 	path = voice
-	url = https://github.com/BizShuk/voice.git
+	url = https://github.com/bizshuk/voice.git
 	branch = master
 [submodule "pm2"]
 	path = pm2
-	url = https://github.com/BizShuk/pm2
+	url = https://github.com/bizshuk/pm2.git
 	branch = master
 [submodule "port"]
 	path = port
-	url = https://github.com/BizShuk/port
+	url = https://github.com/bizshuk/port.git
 	branch = master
 [submodule "dux"]
 	path = dux
-	url = https://github.com/BizShuk/dux
+	url = https://github.com/bizshuk/dux.git
 	branch = master
 [submodule "autop"]
 	path = autop
-	url = https://github.com/BizShuk/autop.git
+	url = https://github.com/bizshuk/autop.git
 	branch = master
 [submodule "mdserver"]
 	path = mdserver
-	url = https://github.com/BizShuk/mdserver.git
+	url = https://github.com/bizshuk/mdserver.git
 	branch = master
 [submodule "skills"]
 	path = skills-cli
-	url = https://github.com/BizShuk/skills.git
+	url = https://github.com/bizshuk/skills.git
 	branch = master
 [submodule "proxy"]
 	path = proxy
-	url = https://github.com/BizShuk/proxy.git
+	url = https://github.com/bizshuk/proxy.git
 	branch = master
 [submodule "auth"]
 	path = auth
-	url = https://github.com/BizShuk/auth.git
+	url = https://github.com/bizshuk/auth.git
 	branch = master
 [submodule "sessiond"]
 	path = sessiond
-	url = https://github.com/BizShuk/sessiond.git
+	url = https://github.com/bizshuk/sessiond.git
 	branch = master
-	
 [submodule "macnotesapp"]
 	path = macnotesapp
-	url = https://github.com/BizShuk/macnotesapp.git
+	url = https://github.com/bizshuk/macnotesapp.git
 	branch = master
 [submodule "macemailapp"]
 	path = archive/macemailapp
-	url = https://github.com/BizShuk/macemailapp.git
+	url = https://github.com/bizshuk/macemailapp.git
 	branch = master
 [submodule "gx"]
 	path = gx
-	url = https://github.com/BizShuk/gx.git
+	url = https://github.com/bizshuk/gx.git
 	branch = master
 [submodule "img"]
 	path = img
@@ -61,18 +60,17 @@
 	branch = master
 [submodule "vdl"]
 	path = vdl
-	url = https://github.com/BizShuk/vdl.git
+	url = https://github.com/bizshuk/vdl.git
+	branch = master
 [submodule "os-bench"]
 	path = os-bench
-	url = https://github.com/BizShuk/os-bench.git
+	url = https://github.com/bizshuk/os-bench.git
 	branch = master
-[submodule "demo-mod"]
-	path = archive/demo-mod
-	url = https://github.com/BizShuk/demo-mod.git
 [submodule "ocr_agent"]
 	path = ocr_agent
-	url = https://github.com/BizShuk/ocr_agent.git
+	url = https://github.com/bizshuk/ocr_agent.git
 	branch = master
 [submodule "ptt-agent"]
 	path = ptt-agent
-	url = https://github.com/BizShuk/ptt-agent.git
+	url = https://github.com/bizshuk/ptt-agent.git
+	branch = master

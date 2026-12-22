@@ -9,21 +9,22 @@
 tools/
 ├── README.md                     # 插件說明與技能清單
 ├── AGENTS.md                     # 本檔
-├── .gitmodules                   # 20 個 submodule 的 path / url / branch
+├── .gitmodules                   # submodule 的 path / url / branch
 ├── .gitignore                    # submodule 建置產物忽略清單
 ├── .claude-plugin/               # marketplace.json (唯一 manifest, 無 plugin.json)
 ├── docs/rdb-migration/           # 開源資料庫遷移工具選擇表, 不是 submodule
-├── skills/                       # 分類層自有技能 (3 個)
-├── .claude/skills/               # 分類層之外另一份技能探索路徑
-├── .agents/skills/ .grok/skills/ # 同上, 供其他 agent 工具探索
-├── .vscode/                      # 目前為空目錄
-└── <20 個 submodule 目錄>        # 各自獨立的 repo, 見 .gitmodules
+├── skills/                       # 分類層自有技能 (1 個) 與 skills/archive/
+├── .agents/agents/               # project-tools agent 定義 (由 agent-spec 產生)
+├── .claude -> .agents            # symlink, 不是獨立目錄
+├── archive/                      # 已封存專案: macemailapp (submodule) 與兩個未追蹤的獨立 repo
+└── <18 個 submodule 目錄>        # 各自獨立的 repo, 見 .gitmodules
 ```
 
 ## Submodule 機制 (Submodule Mechanics)
 
-本分類 repo 的 `origin` 是 `BizShuk/tools`。20 個專案全部以 git submodule 掛載，
-`vdl` 以外皆已初始化。
+本分類 repo 的 `origin` 是 `BizShuk/tools`。19 個專案以 git submodule 掛載
+(頂層 18 個加 `archive/macemailapp`)，全部已初始化。
+
 
 取得單一專案：
 
@@ -36,8 +37,6 @@ git submodule update --init <name>
 ```bash
 git submodule update --init --recursive
 ```
-
-`未初始化的 submodule：` `vdl`。
 
 ### 命名注意 (Naming Caveat)
 
@@ -72,35 +71,19 @@ submodule，用 `skills/` 指分類層技能目錄。
 
 - `tools`（`source: "./"`）—— 本 repo 自身。它的 `skills` 只有 `./skills` 一條，
   `僅負責分類層自有技能`。
-- 十一個 `github source` 條目 —— 每個帶技能的 submodule `各自是一個 plugin`，
+- `github source` 條目 —— 每個帶技能的 submodule `各自是一個 plugin`，
   由它自己的 repo 提供技能。
 
 `submodule 技能不在 tools.skills 裡`。既然該 submodule 已被定址成獨立 plugin，
 再列一次 `./<submodule>/skills/<skill>` 就是同一個技能的第二份宣告，
 `會重複偵測`（實測從 10 個膨脹成 17 個）。一個技能只由一處擁有。
 
-規則是`凡 submodule 內有 SKILL.md, 就在 plugins 陣列補一個 github source 條目`，
-目前十一項：
-
-| 技能 | submodule plugin | repo |
-| --- | --- | --- |
-| `autop` | `autop` | `bizshuk/autop` |
-| `disk-analyze` | `dux` | `bizshuk/dux` |
-| `img` | `img` | `bizshuk/img` |
-| `apple-email` | `macemailapp` | `bizshuk/macemailapp` |
-| `apple-notes` | `macnotesapp` | `bizshuk/macnotesapp` |
-| `mdserver` | `mdserver` | `bizshuk/mdserver` |
-| `pm2` | `pm2` | `bizshuk/pm2` |
-| `imagine` | `proxy` | `bizshuk/proxy` |
-| `skills-cli` | `skills-cli` | `bizshuk/skills` |
-| `ocr_agent`, `ocr_agent-pdf` | `ocr_agent` | `bizshuk/ocr_agent` |
-| `vdl` | `vdl` | `bizshuk/vdl` |
+規則是`凡 submodule 內有 SKILL.md, 就在 plugins 陣列補一個 github source 條目`。
+技能與 plugin 的對照由 `README.md` 擁有，本檔不複製。
 
 `imagine` 在 `proxy` 內`不在慣例位置`（埋在 `plugins/proxy-imagegen/skills/` 底下），
-但因為整個 repo 交給 submodule 自己掃，這裡不必知道它的路徑。
-
-`macemailapp/tmp/SKILL.md` 是一份殘留的 `apple-notes` 複本，`不是技能`，
-應在該 submodule 內刪除。
+而 `proxy` repo 根目錄只有 `marketplace.json`、沒有宣告該路徑的 `plugin.json`；
+loader 預設只掃 `skills/<name>/SKILL.md`，因此 `imagine` 可能不會被載入 (推論, 未實測)。
 
 `取得來源的後果：`submodule 技能`一律從各自 repo 的遠端取得`，不讀本機工作目錄。
 因此`submodule 內尚未 push 的技能改動不會生效`，要先在該 submodule push。
@@ -108,16 +91,17 @@ submodule，用 `skills/` 指分類層技能目錄。
 
 ### `skills/`
 
-分類層自有技能三個：`apple-calendar`、`apple-reminders`、`cleaning-vscode-forks`。
-`apple-email` 與 `apple-notes` 雖列在 `README.md` 的技能表，但`不在此目錄`——它們
-分別由 `macemailapp/skills/` 與 `macnotesapp/skills/` 提供。讀 `README.md` 的表格時
-不要預期能在 `skills/` 找到全部四個 Apple 技能。
+分類層自有技能只剩 `apple-reminders` 一個。`apple-calendar` 已移到
+`skills/archive/apple-calendar/`，多一層目錄，不在 loader 預設掃描路徑內；
+`cleaning-vscode-forks` 已不存在。
+`apple-email` 與 `apple-notes` `不在此目錄`——它們分別由 `archive/macemailapp/skills/`
+與 `macnotesapp/skills/` 提供。
 
-### `.claude/skills/`、`.agents/skills/`、`.grok/skills/`
+### `.agents/` 與 `.claude`
 
-其他 agent 工具的技能探索路徑。`內容與 skills/ 不同步`：目前 `.claude/skills/` 只有
-`cleaning-vscode-forks` 一個，缺 `apple-calendar` 與 `apple-reminders`。改動技能時
-須自行決定要同步哪幾份，`沒有機制`會偵測分岔。
+`.claude` 是指向 `.agents` 的 symlink。
+`.agents/agents/project-tools.md` 是本分類的 agent 定義，由 `agent-spec` 的
+`scripts/generate.py` 產生，修改請改來源 JSON 後重跑。
 
 ### `.gitignore`
 
@@ -130,7 +114,5 @@ submodule，用 `skills/` 指分類層技能目錄。
 
 ## 待整理事項 (Housekeeping)
 
-- `.claude/skills/`、`.agents/skills/`、`.grok/skills/` 與 `skills/` 內容不一致。
 - submodule `skills` 的 name 與 path（`skills-cli`）不一致。
-- `macemailapp/tmp/SKILL.md` 是殘留的 `apple-notes` 複本，應在該 submodule 內刪除。
-- `.vscode/` 為空目錄。
+- `archive/claude-mod-demo/`、`archive/sample_npm_package/` 是未追蹤的獨立 repo。
