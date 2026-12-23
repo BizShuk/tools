@@ -74,3 +74,7 @@
 	path = ptt-agent
 	url = https://github.com/bizshuk/ptt-agent.git
 	branch = master
+[submodule "chat-message-reader"]
+	path = chat-message-reader
+	url = https://github.com/bizshuk/chat-message.git
+	branch = master
