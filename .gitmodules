@@ -50,10 +50,6 @@
 	path = archive/macemailapp
 	url = https://github.com/bizshuk/macemailapp.git
 	branch = master
-[submodule "gx"]
-	path = gx
-	url = https://github.com/bizshuk/gx.git
-	branch = master
 [submodule "img"]
 	path = img
 	url = https://github.com/bizshuk/img.git

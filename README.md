@@ -39,7 +39,6 @@
 | `auth` | agentsdk 家族的 LLM provider 認證模組 | Go | submodule |
 | `autop` | 單一入口啟動已設定的本機 LLM CLI (claude / codex / grok 等) | Go (cobra) | submodule |
 | `dux` | 高效能單次磁碟空間分析器 | Go (gosdk) | submodule |
-| `gx` | 免 API key 從公開網頁擷取結構化識別資訊的通用 CLI | Go | submodule |
 | `img` | webp / jpg / png 互轉、尺寸調整與只讀檔頭的影像屬性報告 | Go (gosdk) | submodule |
 | `macemailapp` | Apple Mail.app 的 CLI 與 Python 函式庫 (`email`), 已封存於 `archive/` | Python | submodule (archive) |
 | `macnotesapp` | Apple Notes 的 ID-first CLI 與函式庫 (`notes`, RhetTbull fork) | Python | submodule |
