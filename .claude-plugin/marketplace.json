@@ -39,6 +39,13 @@
       }
     },
     {
+      "name": "maccontact",
+      "source": {
+        "source": "github",
+        "repo": "bizshuk/maccontact"
+      }
+    },
+    {
       "name": "macemailapp",
       "source": {
         "source": "github",

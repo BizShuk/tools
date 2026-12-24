@@ -17,13 +17,13 @@ tools/
 ├── .agents/agents/               # project-tools agent 定義 (由 agent-spec 產生)
 ├── .claude -> .agents            # symlink, 不是獨立目錄
 ├── archive/                      # 已封存專案: macemailapp (submodule) 與兩個未追蹤的獨立 repo
-└── <18 個 submodule 目錄>        # 各自獨立的 repo, 見 .gitmodules
+└── <19 個 submodule 目錄>        # 各自獨立的 repo, 見 .gitmodules
 ```
 
 ## Submodule 機制 (Submodule Mechanics)
 
-本分類 repo 的 `origin` 是 `BizShuk/tools`。19 個專案以 git submodule 掛載
-(頂層 18 個加 `archive/macemailapp`)，全部已初始化。
+本分類 repo 的 `origin` 是 `BizShuk/tools`。20 個專案以 git submodule 掛載
+(頂層 19 個加 `archive/macemailapp`)，全部已初始化。
 
 
 取得單一專案：

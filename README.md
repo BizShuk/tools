@@ -18,6 +18,7 @@
 | :--- | :--- | :--- | :--- |
 | `autop` | `autop` | 單一入口啟動本機 LLM CLI | `autop/` |
 | `img` | `img` | 圖片格式轉換、尺寸調整與影像屬性檢視 | `img/` |
+| `maccontact` | `maccontact` | 查詢 macOS 通訊錄的人, 公司, 群組與彼此的關聯 (唯讀) | `maccontact/` |
 | `mdserver` | `mdserver` | 本機 Markdown 目錄預覽伺服器 | `mdserver/` |
 | `pm2` | `pm2` | 常駐程序、cron 任務與日誌管理 | `pm2/` |
 | `imagine` | — | 透過 proxy 產生圖片 | `proxy/` |
@@ -32,7 +33,7 @@
 
 ## 專案清單 (Projects)
 
-`tools/` 同時是 19 個獨立工具 repo 的分類容器 (git submodule)。每個專案自帶統一介面 (README.md / CLAUDE.md / AGENTS.md / README.todo / docs/)；一句話用途取自各專案 README 第一段。資料庫遷移不在這張表, 見 [docs/rdb-migration](docs/rdb-migration/README.md).
+`tools/` 同時是 20 個獨立工具 repo 的分類容器 (git submodule)。每個專案自帶統一介面 (README.md / CLAUDE.md / AGENTS.md / README.todo / docs/)；一句話用途取自各專案 README 第一段。資料庫遷移不在這張表, 見 [docs/rdb-migration](docs/rdb-migration/README.md).
 
 | 專案 (Project) | 一句話用途 (Purpose) | 主要技術 (Tech) | 型態 (Type) |
 | :--- | :--- | :--- | :--- |
@@ -40,6 +41,7 @@
 | `autop` | 單一入口啟動已設定的本機 LLM CLI (claude / codex / grok 等) | Go (cobra) | submodule |
 | `dux` | 高效能單次磁碟空間分析器 | Go (gosdk) | submodule |
 | `img` | webp / jpg / png 互轉、尺寸調整與只讀檔頭的影像屬性報告 | Go (gosdk) | submodule |
+| `maccontact` | 抓取 macOS 通訊錄, 建立人, 公司, 群組與聯絡方式的關聯並查詢 | Go (cobra) + Objective-C | submodule |
 | `macemailapp` | Apple Mail.app 的 CLI 與 Python 函式庫 (`email`), 已封存於 `archive/` | Python | submodule (archive) |
 | `macnotesapp` | Apple Notes 的 ID-first CLI 與函式庫 (`notes`, RhetTbull fork) | Python | submodule |
 | `mdserver` | 本機 Markdown 目錄預覽伺服器 | Go | submodule |
@@ -80,7 +82,7 @@
 
 分類層技能（`apple-reminders`）由
 `skills/` 提供。submodule 提供的技能（`autop`、`img`、`apple-email`、
-`apple-notes`、`mdserver`、`pm2`、`imagine`、`skills-cli`、`ocr_agent`、`ocr_agent-pdf`、`vdl`、`disk-analyze`、`voice`）則`各自是一個獨立 plugin`，
+`apple-notes`、`maccontact`、`mdserver`、`pm2`、`imagine`、`skills-cli`、`ocr_agent`、`ocr_agent-pdf`、`vdl`、`disk-analyze`、`voice`）則`各自是一個獨立 plugin`，
 在 `plugins` 陣列以 github source 指向該 submodule 的 repo，
 `不`重複列進 `tools` 的 `skills`。安裝時只做 plain clone、不會取 submodule，
 所以這些技能`一律從各自 repo 的遠端取得`——submodule 內尚未 push 的改動不會生效。
