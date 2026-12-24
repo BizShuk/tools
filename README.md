@@ -18,7 +18,7 @@
 | :--- | :--- | :--- | :--- |
 | `autop` | `autop` | 單一入口啟動本機 LLM CLI | `autop/` |
 | `img` | `img` | 圖片格式轉換、尺寸調整與影像屬性檢視 | `img/` |
-| `maccontact` | `maccontact` | 查詢 macOS 通訊錄的人, 公司, 群組與彼此的關聯 (唯讀) | `maccontact/` |
+| `maccontact` | `maccontact` | 查詢 macOS 通訊錄的人, 公司, 群組與彼此的關聯, 並補充資料 | `maccontact/` |
 | `mdserver` | `mdserver` | 本機 Markdown 目錄預覽伺服器 | `mdserver/` |
 | `pm2` | `pm2` | 常駐程序、cron 任務與日誌管理 | `pm2/` |
 | `imagine` | — | 透過 proxy 產生圖片 | `proxy/` |
